@@ -1,0 +1,171 @@
+/* Recent Posts: filter and view controls only */
+.recent-posts-page .recent-posts-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.recent-posts-page .archive-search {
+  min-width: 0;
+}
+
+.recent-posts-page .post-view-toggle {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.recent-posts-page .post-view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 37px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.recent-posts-page .post-view-toggle button:hover {
+  background: var(--light);
+  color: var(--ink);
+}
+
+.recent-posts-page .post-view-toggle button.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.recent-posts-page .post-grid-icon,
+.recent-posts-page .post-list-icon {
+  display: grid;
+  gap: 3px;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.recent-posts-page .post-grid-icon {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.recent-posts-page .post-list-icon {
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.recent-posts-page .post-grid-icon span,
+.recent-posts-page .post-list-icon span {
+  background: currentColor;
+  border-radius: 1px;
+}
+
+/* Shared StoryCard remains unchanged. Grid view uses archive-grid. */
+.recent-posts-page .recent-posts-grid .story-body p,
+.recent-posts-page .recent-posts-list .story-body p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* List view: article image on the left, article details on the right. */
+.recent-posts-page .recent-posts-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.recent-posts-page .recent-posts-list .story-card {
+  display: grid;
+  grid-template-columns: minmax(0, 242px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.recent-posts-page .recent-posts-list .story-card:first-child {
+  padding-top: 0;
+}
+
+.recent-posts-page .recent-posts-list .story-image {
+  aspect-ratio: 16 / 10;
+}
+
+.recent-posts-page .recent-posts-list .story-body {
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.recent-posts-page .recent-posts-list .story-body h3 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.recent-posts-page .recent-posts-list .story-body p {
+  margin-bottom: 12px;
+}
+
+.recent-posts-page .recent-posts-list .story-body .button {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .recent-posts-page .recent-posts-list .story-card {
+    grid-template-columns: minmax(0, 196px) minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .recent-posts-page .recent-posts-list .story-body h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .recent-posts-page .recent-posts-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .recent-posts-page .recent-posts-controls .archive-search {
+    width: 100%;
+  }
+
+  .recent-posts-page .recent-posts-list .story-card {
+    grid-template-columns: minmax(0, 108px) minmax(0, 1fr);
+    gap: 13px;
+    padding: 18px 0;
+  }
+
+  .recent-posts-page .recent-posts-list .story-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .recent-posts-page .recent-posts-list .story-body h3 {
+    font-size: 1.06rem;
+  }
+
+  .recent-posts-page .recent-posts-list .story-body p {
+    font-size: 0.84rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .recent-posts-page .recent-posts-list .story-body .button {
+    min-height: 32px;
+    padding: 7px 13px;
+    font-size: 0.68rem;
+  }
+}

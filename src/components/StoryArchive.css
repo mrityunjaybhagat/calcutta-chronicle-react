@@ -1,0 +1,111 @@
+/* Shared article archive: filter and view controls */
+.story-archive .story-archive-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.story-archive .archive-search {
+  min-width: 0;
+}
+
+/* Shared StoryCard remains unchanged. Grid view uses archive-grid. */
+.story-archive .story-archive-grid .story-body p,
+:is(.story-archive, .home-page) .story-archive-list .story-body p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* List view: article image on the left, article details on the right. */
+:is(.story-archive, .home-page) .story-archive-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+:is(.story-archive, .home-page) .story-archive-list .story-card {
+  display: grid;
+  grid-template-columns: minmax(0, 242px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+:is(.story-archive, .home-page) .story-archive-list .story-card:first-child {
+  padding-top: 0;
+}
+
+:is(.story-archive, .home-page) .story-archive-list .story-image {
+  aspect-ratio: 16 / 10;
+}
+
+:is(.story-archive, .home-page) .story-archive-list .story-body {
+  min-width: 0;
+  padding: 2px 0;
+}
+
+:is(.story-archive, .home-page) .story-archive-list .story-body h3 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+:is(.story-archive, .home-page) .story-archive-list .story-body p {
+  margin-bottom: 12px;
+}
+
+:is(.story-archive, .home-page) .story-archive-list .story-body .button {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  :is(.story-archive, .home-page) .story-archive-list .story-card {
+    grid-template-columns: minmax(0, 196px) minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  :is(.story-archive, .home-page) .story-archive-list .story-body h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .story-archive .story-archive-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .story-archive .story-archive-controls .archive-search {
+    width: 100%;
+  }
+
+  :is(.story-archive, .home-page) .story-archive-list .story-card {
+    grid-template-columns: minmax(0, 108px) minmax(0, 1fr);
+    gap: 13px;
+    padding: 18px 0;
+  }
+
+  :is(.story-archive, .home-page) .story-archive-list .story-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  :is(.story-archive, .home-page) .story-archive-list .story-body h3 {
+    font-size: 1.06rem;
+  }
+
+  :is(.story-archive, .home-page) .story-archive-list .story-body p {
+    font-size: 0.84rem;
+    -webkit-line-clamp: 2;
+  }
+
+  :is(.story-archive, .home-page) .story-archive-list .story-body .button {
+    min-height: 32px;
+    padding: 7px 13px;
+    font-size: 0.68rem;
+  }
+}

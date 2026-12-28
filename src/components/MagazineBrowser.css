@@ -1,0 +1,97 @@
+/* Shared magazine controls */
+.magazine-controls,
+.magazine-archive-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.magazine-year-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.magazine-year-control select {
+  min-width: 128px;
+  min-height: 44px;
+  padding: 9px 30px 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+/* Magazine list uses the original MagazineCard and cover artwork. */
+.magazine-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.magazine-list .magazine-card {
+  display: grid;
+  grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 16px;
+}
+
+.magazine-list .magazine-card .magazine-cover-link {
+  padding: 0;
+}
+
+.magazine-list .magazine-card .issue-cover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  object-fit: contain;
+}
+
+.magazine-list .magazine-card .magazine-body {
+  padding: 0;
+}
+
+.magazine-list .magazine-body h3 {
+  font-size: 1.3rem;
+}
+
+.magazine-list .magazine-body p {
+  margin-bottom: 13px;
+}
+
+@media (max-width: 640px) {
+  .magazine-archive-controls {
+    width: 100%;
+  }
+
+  .magazine-archive-controls .archive-search {
+    width: 100%;
+  }
+
+  .magazine-controls {
+    gap: 10px;
+  }
+
+  .magazine-year-control {
+    gap: 6px;
+  }
+
+  .magazine-year-control select {
+    min-width: 110px;
+    padding: 8px 16px 8px 10px;
+  }
+
+  .magazine-list .magazine-card {
+    grid-template-columns: minmax(0, 88px) minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .magazine-list .magazine-body h3 {
+    font-size: 1.05rem;
+  }
+}

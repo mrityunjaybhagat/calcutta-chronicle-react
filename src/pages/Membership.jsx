@@ -1,0 +1,4 @@
+import {Link} from 'react-router-dom';
+import PageTitle from '../components/PageTitle';
+import Icon from '../components/Icons';
+export default function Membership(){return <section className="container section text-page"><PageTitle title="Membership" description="Stay connected with the stories, people and heritage of Calcutta."/><div className="membership-panel"><div><span className="eyebrow">Calcutta Chronicle</span><h2>Be part of our reading community</h2><p>Celebrate the city through our monthly magazine and editorial archive.</p><ul className="check-list">{['Explore stories from across the city','Discover our magazine issues','Stay connected with the Calcutta Chronicle team'].map(x=><li key={x}><Icon name="check" size={20}/>{x}</li>)}</ul><Link to="/contact" className="button primary">ENQUIRE ABOUT MEMBERSHIP</Link></div><img src="/images/issue-0.webp" alt="Calcutta Chronicle magazine cover"/></div></section>;}

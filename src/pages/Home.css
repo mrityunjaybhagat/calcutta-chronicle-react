@@ -1,0 +1,456 @@
+/* Home page */
+.home-page {
+  --home-card-radius: 8px;
+  --home-card-shadow: 0 4px 16px rgba(30, 43, 58, 0.07);
+  --home-hover-shadow: 0 12px 28px rgba(30, 43, 58, 0.15);
+}
+
+.home-page .section-heading {
+  margin-bottom: 30px;
+}
+
+.home-page .center-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* Hero */
+.home-page .hero {
+  position: relative;
+  isolation: isolate;
+  height: clamp(245px, 31vw, 465px);
+  overflow: hidden;
+  background: #344637;
+}
+
+.home-page .hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+}
+
+.home-page .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Latest issue and subscription */
+.home-page .latest-section {
+  padding-block: 36px 10px;
+}
+
+.home-page .latest-issue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 7vw, 90px);
+  padding: 28px clamp(28px, 6vw, 80px);
+  border-radius: 9px;
+  background: var(--burgundy, #702c37);
+  color: #fff;
+}
+
+.home-page .latest-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-page .latest-copy h2 {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  margin-bottom: 10px;
+}
+
+.home-page .latest-copy h3 {
+  font-size: 1.18rem;
+  margin-bottom: 8px;
+}
+
+.home-page .latest-copy p {
+  color: #f5e7e9;
+  margin-bottom: 22px;
+}
+
+.home-page .latest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-page .latest-read-button {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #fff;
+}
+
+.home-page .latest-read-button:hover {
+  background: #fff;
+  color: var(--burgundy, #702c37);
+}
+
+.home-page .latest-cover {
+  width: 142px;
+  flex: none;
+  border: 4px solid #fff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* Popular Stories */
+.home-page .popular-section {
+  padding-block: 44px;
+}
+
+.home-page .category-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-page .category-card {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--home-card-radius);
+  box-shadow: var(--home-card-shadow);
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+.home-page .category-card::after {
+  background: linear-gradient(
+    180deg,
+    transparent 25%,
+    rgba(0, 0, 0, 0.18) 55%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  pointer-events: none;
+}
+
+/* Replace the shared red-blue hover overlay on the homepage only. */
+.home-page .category-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(12, 17, 23, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 350ms ease;
+}
+
+.home-page .category-card img {
+  object-position: center;
+  transition: transform 350ms ease;
+}
+
+.home-page .category-label {
+  inset: auto 14px 16px;
+  transition: transform 350ms ease;
+}
+
+.home-page .category-label h3 {
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.home-page .category-card:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.home-page .category-card:focus-visible::before {
+  opacity: 1;
+}
+
+.home-page .category-card:focus-visible img {
+  transform: scale(1.06);
+}
+
+.home-page .category-card:focus-visible .category-label {
+  transform: translateY(-4px);
+}
+
+/* Recent Posts */
+.home-page .recent-section {
+  padding-block: 20px 64px;
+}
+
+.home-page .recent-section .story-grid {
+  gap: 26px;
+}
+
+.home-page .recent-section .story-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.home-page .recent-section .story-image {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.home-page .recent-section .story-body {
+  padding: 20px;
+}
+
+.home-page .recent-section .story-category {
+  font-weight: 600;
+}
+
+/* Magazines */
+.home-page .magazines-section {
+  background: var(--light);
+}
+
+.home-page .magazines-section .magazine-body {
+  padding: 17px 18px 22px;
+}
+
+.home-page .recent-section .story-card,
+.home-page .magazines-section .magazine-card {
+  border-radius: var(--home-card-radius);
+  box-shadow: var(--home-card-shadow);
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+.home-page .recent-section .story-card:focus-within,
+.home-page .magazines-section .magazine-card:focus-within {
+  box-shadow: var(--home-hover-shadow);
+}
+
+/* Membership call to action */
+.home-page .membership-section {
+  padding-block: 45px;
+}
+
+.home-page .membership-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 36px;
+  border: 1px solid #f0dfe2;
+  border-radius: 9px;
+  background: #fff3f4;
+}
+
+.home-page .membership-cta h2 {
+  color: var(--burgundy, #702c37);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  margin-bottom: 7px;
+}
+
+.home-page .membership-cta .button {
+  flex: none;
+}
+
+/* Hover effects */
+@media (hover: hover) and (pointer: fine) {
+  .home-page .category-card:hover,
+  .home-page .recent-section .story-card:hover,
+  .home-page .magazines-section .magazine-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--home-hover-shadow);
+  }
+
+  .home-page .category-card:hover::before {
+    opacity: 1;
+  }
+
+  .home-page .category-card:hover img {
+    transform: scale(1.06);
+  }
+
+  .home-page .category-card:hover .category-label {
+    transform: translateY(-4px);
+  }
+
+  .home-page .recent-section .story-card:hover .story-image img {
+    transform: scale(1.04);
+  }
+}
+
+/* Large desktop */
+@media (min-width: 1200px) {
+  .home-page .category-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .home-page .category-label h3 {
+    font-size: 18px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .home-page .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .home-page .popular-section {
+    padding-block: 38px 34px;
+  }
+
+  .home-page .recent-section {
+    padding-block: 15px 45px;
+  }
+
+  .home-page .recent-section .story-grid {
+    gap: 18px;
+  }
+
+  .home-page .recent-section .story-body {
+    padding: 16px;
+  }
+
+  .home-page .membership-section {
+    padding-block: 32px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .home-page .hero {
+    height: 220px;
+  }
+
+  .home-page .latest-section {
+    padding-block: 22px 8px;
+  }
+
+  .home-page .latest-issue {
+    gap: 15px;
+    padding: 20px 16px;
+  }
+
+  .home-page .latest-copy h2 {
+    font-size: 1.45rem;
+  }
+
+  .home-page .latest-copy h3 {
+    font-size: 1rem;
+  }
+
+  .home-page .latest-copy p {
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+  }
+
+  .home-page .latest-cover {
+    width: 94px;
+    border-width: 3px;
+  }
+
+  .home-page .latest-actions {
+    gap: 8px;
+  }
+
+  .home-page .latest-actions .button {
+    padding: 9px 12px;
+    min-height: 37px;
+    font-size: 0.67rem;
+    white-space: normal;
+  }
+
+  .home-page .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .home-page .category-label {
+    inset: auto 8px 10px;
+  }
+
+  .home-page .category-label h3 {
+    font-size: clamp(0.86rem, 3.6vw, 1rem);
+    line-height: 1.2;
+  }
+
+  .home-page .popular-section {
+    padding-block: 28px;
+  }
+
+  .home-page .recent-section {
+    padding-block: 12px 36px;
+  }
+
+  .home-page .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .home-page .magazines-section .magazine-body {
+    padding: 12px;
+  }
+
+  .home-page .center-action {
+    margin-top: 24px;
+  }
+
+  .home-page .membership-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 20px;
+  }
+
+  .home-page .membership-cta .button {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .category-card,
+  .home-page .category-card img,
+  .home-page .category-label,
+  .home-page .story-card,
+  .home-page .magazine-card,
+  .home-page .story-image img {
+    transform: none !important;
+  }
+
+  .home-page .category-card::before {
+    transition: none;
+  }
+}
+
+/* Controls in the homepage's Recent Posts and Magazines sections */
+.home-page .home-section-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.home-page .recent-section .story-archive-list {
+  gap: 14px;
+}
+
+.home-page .recent-section .story-archive-list .story-card {
+  padding: 16px;
+}
+
+.home-page .recent-section .story-archive-list .story-body {
+  padding: 0;
+}
+
+.home-page .magazines-section .magazine-list .magazine-body {
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .home-page .recent-section .story-archive-list .story-card {
+    padding: 12px;
+  }
+
+  .home-page .home-section-toolbar {
+    margin-bottom: 14px;
+  }
+}
